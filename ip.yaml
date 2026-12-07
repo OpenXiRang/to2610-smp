@@ -1,12 +1,12 @@
 name: to2610-smp
 version: 0.1.0
-spec: '0.1'
+spec: '0.3'
 kind: ip
 lang: verilog
 identity:
   slug: to2610-smp
   display_name: Two-core symmetric chip
-  summary: 'A symmetric two-core chip for the ECOS 2610 shuttle: to2610-amp with numbered harts, both cores entering the same image, and a bus arbiter that keeps AMO read-write pairs together and settles LR/SC reservations across cores.'
+  summary: 'A symmetric two-core chip for the ECOS 2610 shuttle: Two-core KianV with numbered harts, both cores entering the same image, and a bus arbiter that keeps AMO read-write pairs together and settles LR/SC reservations across cores.'
   category: soc
   subcategories:
   - riscv
@@ -22,7 +22,6 @@ contract:
 deps:
   gf180mcu-kianv-rv32ima-sv32: ^0.1
   to2610-kvc: ^0.1
-  to2610-amp: ^0.1
 emit:
 - kind: foreign
   lang: sv
@@ -91,7 +90,7 @@ asic:
 tasks:
   src:
     desc: 拼源码树：to2610-amp 拼好的那一份套上 patch/smp.patch，仲裁换成本仓 hwsrc 里的那一个
-    run: bash htest/setup.sh {{dep.gf180mcu-kianv-rv32ima-sv32}} {{dep.to2610-amp}}
+    run: bash htest/setup.sh {{dep.gf180mcu-kianv-rv32ima-sv32}}
   arb:
     desc: 仲裁的单元测试：原样要过，六处埋错每处都要红
     run: bash htest/arb.sh {{out}} {{dep.to2610-kvc}}
@@ -120,3 +119,5 @@ test:
 targets:
   foreign:
     driver: foreign
+diagnostics:
+  warn: [XR-WIRE-003]

@@ -1,10 +1,10 @@
 # to2610-smp
 
-A symmetric two-core chip for the ECOS 2610 shuttle: [`to2610-amp`](https://github.com/Tape-Out/to2610-amp) with numbered harts, both cores entering the same image, and a bus arbiter that makes the atomic instructions hold across cores.
+A symmetric two-core chip for the ECOS 2610 shuttle: two KianV cores with numbered harts, both cores entering the same image, and a bus arbiter that makes the atomic instructions hold across cores.
 
 ![maturity](https://img.shields.io/badge/maturity-simulated-yellow) ![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0%20OR%20MulanPSL--2.0-blue)
 
-The core is upstream's KianV, its submodule untouched, taken from [`gf180mcu-kianv-rv32ima-sv32`](https://github.com/Tape-Out/gf180mcu-kianv-rv32ima-sv32); the peripherals and the pads are those of [`to2610-kvc`](https://github.com/Tape-Out/to2610-kvc); the second core, its CLINT and the inter-core page come from `to2610-amp`. What this repository adds:
+The core is upstream's KianV, its submodule untouched, taken from [`gf180mcu-kianv-rv32ima-sv32`](https://github.com/Tape-Out/gf180mcu-kianv-rv32ima-sv32); the peripherals and the pads are those of [`to2610-kvc`](https://github.com/Tape-Out/to2610-kvc), with a second KianV core, its CLINT and the inter-core page. What this repository adds:
 
 | File | What |
 |:--:|:--:|
