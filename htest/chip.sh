@@ -6,7 +6,7 @@
 #   rtos   to2610-kvc 的 FreeRTOS 冒烟，第一个核
 #   image、image-smp  两份 Linux 镜像先在 QEMU 上起到 shell：to2610-kvc 的单核镜像与本仓 sw/linux 的两核镜像
 #   在这一颗上起 Linux 的两遍交给后面的作业（htest/linux-boot.sh）：仿真器、两份 Flash 镜像与脚本留在 build/relay
-# 用法：chip.sh <输出目录> <gf180mcu-kianv-rv32ima-sv32 仓> <to2610-kvc 仓>。
+# 用法：chip.sh <输出目录> <kianv-soc 仓> <to2610-kvc 仓>。
 # 已经跑过 ran asic 的，把输出目录给 CHIP_ASIC
 set -euo pipefail
 cd "$(dirname "$0")/.."

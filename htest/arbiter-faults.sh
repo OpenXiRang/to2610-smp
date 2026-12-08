@@ -3,7 +3,7 @@
 # 两个核一起的那一段要红在对应的那一句上。脚本里的 expect 都拿掉、只留 done，让程序跑到底，看是哪几句 BAD；
 # 卡住没跑到 done 的也算红，但该红的那一句得在卡住之前就红了。
 # 在临时的工作区里做（别的仓软链接过来，本仓拷一份），不动真的仓。
-# 用法：arbiter-faults.sh <输出目录> <gf180mcu-kianv-rv32ima-sv32 仓> <to2610-kvc 仓>      MUTS=名字,名字 只跑这几条
+# 用法：arbiter-faults.sh <输出目录> <kianv-soc 仓> <to2610-kvc 仓>      MUTS=名字,名字 只跑这几条
 set -u
 cd "$(dirname "$0")/.."
 here=$PWD

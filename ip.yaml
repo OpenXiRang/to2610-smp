@@ -10,7 +10,7 @@ identity:
   category: soc
   subcategories:
   - riscv
-  ip_family: kianriscv
+  ip_family: kianv
   integration_profile: []
   maturity: simulated
 contract:
@@ -90,18 +90,18 @@ asic:
 tasks:
   src:
     desc: 拼源码树：to2610-amp 拼好的那一份套上 patch/smp.patch，仲裁换成本仓 hwsrc 里的那一个
-    run: bash htest/setup.sh {{dep.gf180mcu-kianv-rv32ima-sv32}}
+    run: bash htest/setup.sh {{dep.kianv-soc}}
   arb:
     desc: 仲裁的单元测试：原样要过，六处埋错每处都要红
     run: bash htest/arb.sh {{out}} {{dep.to2610-kvc}}
     timeout: 900
   arbiter-faults:
     desc: 把仲裁里的一条规矩去掉、重出 .v，两个核一起的那一段要红在对应的那一句上，三处
-    run: bash htest/arbiter-faults.sh {{out}} {{dep.gf180mcu-kianv-rv32ima-sv32}} {{dep.to2610-kvc}}
+    run: bash htest/arbiter-faults.sh {{out}} {{dep.kianv-soc}} {{dep.to2610-kvc}}
     timeout: 5400
   chip:
     desc: 出流片的 .v，在它上面跑 to2610-kvc 的各段（裸机、riscv-tests、引导、FreeRTOS），再跑两个核一起的那一段；两份 Linux 镜像先过 QEMU，在这一颗上起到 shell 的两遍交给接力
-    run: bash htest/chip.sh {{out}} {{dep.gf180mcu-kianv-rv32ima-sv32}} {{dep.to2610-kvc}}
+    run: bash htest/chip.sh {{out}} {{dep.kianv-soc}} {{dep.to2610-kvc}}
     timeout: 14400
   linux-boot:
     desc: to2610-kvc 的单核 Linux 从 Flash 起到 shell，接力跑：每一棒从前一棒的断点接着跑满时限，走完了后面的棒直接收工
